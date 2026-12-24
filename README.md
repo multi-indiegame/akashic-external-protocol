@@ -15,11 +15,12 @@ Akashic のコンテンツ拡張は `g.game.external` にオブジェクトが�
 
 ## 実装されている拡張
 
-| type                                  | リポジトリ                                                                  | 内容                           |
-| ------------------------------------- | --------------------------------------------------------------------------- | ------------------------------ |
-| `@multi-indiegame/akashic-player-ban` | [akashic-player-ban](https://github.com/multi-indiegame/akashic-player-ban) | ゲーム進行からのプレイヤー追放 |
-| —                                     | [akashic-scoreboard](https://github.com/multi-indiegame/akashic-scoreboard) | プレイ記録の実行基盤への報告   |
-| —                                     | [akashic-team](https://github.com/multi-indiegame/akashic-team)             | チームの所属の実行基盤への伝達 |
+| type                                  | リポジトリ                                                                  | 内容                                               |
+| ------------------------------------- | --------------------------------------------------------------------------- | -------------------------------------------------- |
+| `@multi-indiegame/akashic-player-ban` | [akashic-player-ban](https://github.com/multi-indiegame/akashic-player-ban) | ゲーム進行からのプレイヤー追放                     |
+| —                                     | [akashic-scoreboard](https://github.com/multi-indiegame/akashic-scoreboard) | プレイ記録の実行基盤への報告                       |
+| —                                     | [akashic-team](https://github.com/multi-indiegame/akashic-team)             | チームの所属の実行基盤への伝達                     |
+| —                                     | [akashic-persistent](https://github.com/multi-indiegame/akashic-persistent) | 常時起動型のゲームの区切りと成績の実行基盤への申告 |
 
 `type` は実行基盤からコンテンツへの通知の識別子なので、通知を定めない拡張は持たない（PROTOCOL.md 9 章）。
 

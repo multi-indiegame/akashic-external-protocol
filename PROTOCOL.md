@@ -28,7 +28,7 @@ active / passive は**役割**であって、インスタンスの種別では�
 1. `@akashic/akashic-engine` 準拠のコンテンツを実行する 1 つ以上のインスタンスに対し、`@akashic/playlog` 準拠の Tick / Event を `@akashic/amflow` のプロトコルに沿って中継する
 2. ゲーム開始時に、Event を subscribe しているインスタンスへ、送信者を `":akashic"` とする `{ "type": "start" }` の MessageEvent を送る
 
-2 の `parameters.mode` が `"multi"` であるものを**マルチモード実行基盤**と呼ぶ。
+2 の `parameters.mode` が `"multi"` または `"multi_persistent"` であるものを**マルチモード実行基盤**と呼ぶ。`"multi_persistent"` は、時間で打ち切らずに動かし続ける常時起動型のプレイを表す（9 章の `persistent`）。
 
 ### 1.2 この仕様が対象とする範囲
 
@@ -255,6 +255,8 @@ payload の組み立ては、各拡張パッケージが提供する `buildNotif
 
 > 例: `team` では、受け入れた所属について、**所属しているチームの名前とメンバーを、実行基盤の画面でそのメンバー本人に表示すること**を求めている。
 
+> 例: `persistent` では、受け入れた区切りについて、**そのプレイを終え、コンテンツを最初から動かし直すこと**を求めている。
+
 > **要求を拒否するのは自由。** 権限が無い、上限に達した、確認 UI で拒否された——いずれも実行基盤の判断でよい。この契約が縛るのは**通知を出したあと**、通知を定めない拡張では**要求を受け入れたあと**であって、要求を必ず承認せよという意味ではない。
 >
 > **なぜ実効化まで求めるか。** これはゲームクリエイター向けの拡張である。ある基盤では実際に効くのに、別の基盤ではコンテンツの中だけの見せかけに終わる、という差があると、クリエイターは何を前提に作ればよいか分からなくなる。そのゲームで遊ぶプレイヤーからの苦情がクリエイターへ向かうことも起こりうる。**拡張が約束する効果をクリエイターに約束できるようにするため、実装者に負担を求める。**
@@ -323,6 +325,7 @@ payload の組み立ては、各拡張パッケージが提供する `buildNotif
 | `@multi-indiegame/akashic-player-ban` | 1       | passive    | [akashic-player-ban](https://github.com/multi-indiegame/akashic-player-ban) | `playerBan`   |
 | —                                     | —       | active     | [akashic-scoreboard](https://github.com/multi-indiegame/akashic-scoreboard) | `scoreboard`  |
 | —                                     | —       | active     | [akashic-team](https://github.com/multi-indiegame/akashic-team)             | `team`        |
+| —                                     | —       | active     | [akashic-persistent](https://github.com/multi-indiegame/akashic-persistent) | `persistent`  |
 
 **生える場所**は、その拡張が想定するインスタンスの役割。実行基盤の実装者が判断しやすいように書いてあるだけで、契約ではない。ここが `active` の拡張は、**active の役割を持たないインスタンス**では `g.game.external.<key>` が無いのが通常であり、ライブラリは 7 章 1 のとおり no-op で degrade する。1 つのインスタンスが両方の役割を兼ねる場合、そのインスタンスは active でもあるので生やす側に含める（1 章）。
 
